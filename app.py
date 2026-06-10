@@ -578,8 +578,6 @@ def prepare_input_data(input_df: pd.DataFrame, model_columns: list) -> pd.DataFr
     if "adults" in df.columns and "children" in df.columns and "babies" in df.columns:
         df["total_guests"] = df["adults"] + df["children"] + df["babies"]
 
-    if "total_of_special_requests" in df.columns:
-        df["has_special_requests"] = (df["total_of_special_requests"] > 0).astype(int)
 
     df_encoded = pd.get_dummies(df, drop_first=False)
 
